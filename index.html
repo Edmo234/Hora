@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hora</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app" class="container">
+    <!-- Home Screen -->
+    <main id="home-screen" class="screen" aria-hidden="false">
+      <header class="topbar">
+        <div class="brand">
+          <img src="moto-logo.svg" alt="" class="brand-icon" aria-hidden="true">
+          <h1>Hora</h1>
+        </div>
+      </header>
+
+      <section class="list-section">
+        <div class="groups-saved-card">
+          <div class="header-row">
+            <h2>Grupos salvos</h2>
+            <div class="header-controls">
+              <label class="pdf-date-label">
+                <span>Dia</span>
+                <input id="pdf-date" type="date">
+              </label>
+              <button id="btn-savepdf-home" class="primary" title="Salvar em PDF">Salvar em PDF</button>
+            </div>
+          </div>
+          <div id="groups-list" class="groups-list">
+            <!-- grupos serão injetados aqui -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Add Screen -->
+    <main id="add-screen" class="screen" aria-hidden="true">
+      <header class="topbar">
+        <div class="brand">
+          <img src="moto-logo.svg" alt="" class="brand-icon" aria-hidden="true">
+          <h1>Novo Grupo</h1>
+        </div>
+      </header>
+
+      <section class="form-section">
+        <div class="add-form-card">
+          <label>Selecionar Setor
+            <select id="group-type" class="group-type-dropdown">
+              
+              <option value="SALÃO">SALÃO</option>
+              <option value="KIDS">KIDS</option>
+              <option value="COZINHA">COZINHA</option>
+              <option value="BAR">BAR</option>
+            </select>
+          </label>
+
+          <div class="person-form">
+            <h3>Adicionar Pessoa</h3>
+            <label>Data
+              <input id="p-date" type="date">
+            </label>
+            <label>Nome
+              <input id="p-name" type="text" placeholder="Nome da pessoa">
+            </label>
+            <label>Horário de Chegada
+              <input id="p-arrival" type="time">
+            </label>
+
+            <div class="row">
+              <button id="btn-add-person" class="primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <line x1="19" y1="8" x2="19" y2="14"></line>
+                  <line x1="22" y1="11" x2="16" y2="11"></line>
+                </svg>
+                Adicionar Pessoa
+              </button>
+              <button id="btn-clear-person" class="secondary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                  <line x1="10" y1="11" x2="10" y2="17"></line>
+                  <line x1="14" y1="11" x2="14" y2="17"></line>
+                </svg>
+                Limpar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="people-group-card">
+          <h4>Pessoas do grupo</h4>
+          <ul id="people-temp" class="people-temp"></ul>
+
+          <div class="row">
+            <button id="btn-save-group" class="primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                <polyline points="7 3 7 8 15 8"></polyline>
+              </svg>
+              Salvar Grupo
+            </button>
+            <button id="btn-cancel-group" class="secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+              Cancelar
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" role="navigation" aria-label="Barra de navegação">
+      <button id="nav-home" class="nav-btn active" title="Home">
+        <span class="icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="label">Home</span>
+      </button>
+      <button id="nav-add" class="nav-btn" title="Adicionar">
+        <span class="icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="label">Add</span>
+      </button>
+    </nav>
+
+    <!-- Template de grupo -->
+    <template id="group-card-template">
+      <article class="group-card">
+        <header class="card-header">
+          <div class="card-title">
+            <h3 class="group-title"></h3>
+          </div>
+          <div class="meta">
+            <small class="group-date"></small>
+            <div class="group-count"></div>
+          </div>
+        </header>
+
+        <div class="group-people"></div>
+
+        <footer class="card-actions">
+          <div class="right-actions">
+            <button class="btn-delete-group">Excluir</button>
+          </div>
+        </footer>
+      </article>
+    </template>
+  </div>
+
+  <!-- Modal de Edição de Pessoa -->
+  <div id="edit-modal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <h3>Editar Pessoa</h3>
+      <label>Data <input id="edit-date" type="date"></label>
+      <label>Nome <input id="edit-name" type="text" placeholder="Nome da pessoa"></label>
+      <label>Chegada <input id="edit-arrival" type="time"></label>
+
+      <div class="row">
+        <button id="btn-save-edit" class="primary">Salvar Alterações</button>
+        <button id="btn-cancel-edit" class="secondary">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
